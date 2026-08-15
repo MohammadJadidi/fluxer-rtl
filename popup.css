@@ -1,0 +1,162 @@
+@font-face {
+  font-family: 'Fluxer Vazir';
+  src: url('fonts/Vazir.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 600;
+}
+
+@font-face {
+  font-family: 'Fluxer Vazir';
+  src: url('fonts/Vazir-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700 900;
+}
+
+:root {
+  color: #edf2ff;
+  background: #111827;
+  font-family: 'Fluxer Vazir', Tahoma, Arial, sans-serif;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+}
+
+main {
+  padding: 18px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #60a5fa, #4f46e5);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#site-status,
+.note,
+small {
+  color: #a5b4d4;
+  font-size: 12px;
+}
+
+#site-status {
+  margin-top: 1px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0 14px;
+  padding: 13px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #172033;
+  cursor: pointer;
+}
+
+strong,
+small {
+  display: block;
+}
+
+strong {
+  font-size: 13px;
+}
+
+small {
+  margin-top: 3px;
+}
+
+input {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #64748b;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+input::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  content: "";
+  transition: transform 150ms ease;
+}
+
+input:checked {
+  background: #3b82f6;
+}
+
+input:checked::after {
+  transform: translateX(18px);
+}
+
+input:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.note {
+  line-height: 1.45;
+}
+
+#enable-site {
+  width: 100%;
+  margin: 18px 0 14px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #4f46e5);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#enable-site:hover {
+  filter: brightness(1.08);
+}
+
+#enable-site:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+[hidden] {
+  display: none !important;
+}

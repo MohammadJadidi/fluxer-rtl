@@ -1,0 +1,194 @@
+/*
+ * Only chat message rows and the composer are changed. The application shell,
+ * navigation, dialogs, menus, channel list, and channel header remain LTR.
+ */
+:root.fluxer-rtl-enabled [class*='Message.module__message___'] {
+  grid-template-columns: minmax(0, 1fr) 8px 40px 8px !important;
+  grid-template-areas:
+    'reply . . .'
+    'content gutter-right avatar gutter-left'
+    'container . . .' !important;
+  padding: 7px 0 7px 64px !important;
+  border-radius: 10px;
+  font-family: 'Fluxer Vazir', Tahoma, Arial, sans-serif !important;
+  transition: background-color 140ms ease;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__message___']:hover {
+  background-color: rgb(255 255 255 / 4%);
+}
+
+:root.fluxer-rtl-enabled :is(
+  [class*='Message.module__messageContent'],
+  [class*='Message.module__messageAuthorInfo'],
+  [class*='Message.module__messageAuthorRow']
+) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__messageContent'] {
+  gap: 3px;
+  align-items: flex-end !important;
+}
+
+:root.fluxer-rtl-enabled :is(
+  [class*='Message.module__messageAuthorInfo'],
+  [class*='Message.module__messageText']
+) {
+  width: 100%;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__messageAuthorInfo'] {
+  margin-bottom: 2px !important;
+  line-height: 1.55 !important;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__messageAuthorRow'] {
+  display: inline-flex !important;
+  align-items: baseline;
+  flex-direction: row;
+  gap: 4px;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__messageUsername'] {
+  unicode-bidi: plaintext;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__messageTimestamp'] {
+  direction: rtl !important;
+  unicode-bidi: isolate;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Keep grouped-message time out of grid sizing and inside the empty avatar slot. */
+:root.fluxer-rtl-enabled [class*='Message.module__messageGrouped']
+  [class*='Message.module__messageTimestampHover'] {
+  position: absolute !important;
+  grid-area: auto !important;
+  top: 50% !important;
+  right: 8px !important;
+  width: 40px;
+  transform: translateY(-50%);
+  justify-content: center;
+}
+
+/* Attachments, images, media embeds, and files align with the right edge. */
+:root.fluxer-rtl-enabled [class*='Message.module__messageContent'] > :is(
+  [class*='Attachment'],
+  [class*='Embed'],
+  [class*='Media']
+) {
+  align-self: flex-end !important;
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+/* Reply previews occupy a separate grid row in Fluxer. */
+:root.fluxer-rtl-enabled [class*='Message.module__message___'] > :is(
+  [class*='reply' i],
+  [data-flx*='reply' i]
+) {
+  justify-self: end !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+:root.fluxer-rtl-enabled [class*='Message.module__messageContent'] > :is(
+  [class*='reply' i],
+  [data-flx*='reply' i]
+) {
+  align-self: flex-end !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+:root.fluxer-rtl-enabled textarea[data-channel-textarea='true'],
+:root.fluxer-rtl-enabled [class*='Markup.module__markup'] {
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  text-align: right !important;
+  font-family: 'Fluxer Vazir', Tahoma, Arial, sans-serif !important;
+}
+
+:root.fluxer-rtl-enabled [class*='Markup.module__markup'] {
+  line-height: 1.75 !important;
+}
+
+:root.fluxer-rtl-enabled textarea[data-channel-textarea='true'] {
+  line-height: 1.65 !important;
+  padding: 3px 6px !important;
+}
+
+:root.fluxer-rtl-enabled textarea[data-channel-textarea='true']::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+:root.fluxer-rtl-enabled [class*='ChannelDivider.module__text'] {
+  direction: rtl;
+  font-family: 'Fluxer Vazir', Tahoma, Arial, sans-serif !important;
+  font-size: 13px;
+}
+
+/* Command and code blocks inside a message keep their natural LTR layout. */
+:root.fluxer-rtl-enabled [class*='Markup.module__markup'] :is(
+  pre,
+  code,
+  kbd,
+  samp
+) {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/*
+ * Cross-version fallbacks. Fluxer CSS-module hashes and component names can
+ * change between releases, while ARIA roles and data-flx hooks remain stable.
+ * These rules intentionally stay inside the message log and composer.
+ */
+:root.fluxer-rtl-enabled [role='log'] [role='article'] {
+  font-family: 'Fluxer Vazir', Tahoma, Arial, sans-serif !important;
+}
+
+:root.fluxer-rtl-enabled [role='log'] [role='article'] :is(
+  [data-flx*='message' i],
+  [class*='markup' i],
+  [class*='messageText' i],
+  p
+) {
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  text-align: right !important;
+}
+
+:root.fluxer-rtl-enabled [role='log'] [role='article'] :is(
+  [class*='attachment' i],
+  [class*='embed' i],
+  [class*='media' i],
+  [class*='reply' i]
+) {
+  direction: rtl !important;
+  text-align: right !important;
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+:root.fluxer-rtl-enabled :is(
+  textarea[aria-label^='Message' i],
+  textarea[placeholder^='Message' i],
+  [role='textbox'][contenteditable='true'],
+  [data-lexical-editor='true'],
+  .ProseMirror
+) {
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  text-align: right !important;
+  font-family: 'Fluxer Vazir', Tahoma, Arial, sans-serif !important;
+}
+
+:root.fluxer-rtl-enabled [role='log'] :is(pre, code, kbd, samp) {
+  direction: ltr !important;
+  text-align: left !important;
+}

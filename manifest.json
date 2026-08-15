@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "افزونه راست‌چین برای چت کندا",
+  "description": "راست‌چین‌کردن پیام‌های همهٔ نسخه‌های Fluxer با فونت وزیر و تاریخ شمسی.",
+  "version": "2.0.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://web.fluxer.app/*",
+    "https://web.canary.fluxer.app/*",
+    "https://circle.kanda.ir/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "افزونه راست‌چین برای چت کندا",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.fluxer.app/*",
+        "https://web.canary.fluxer.app/*",
+        "https://circle.kanda.ir/*"
+      ],
+      "js": ["content.js"],
+      "css": ["rtl.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.ttf"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
