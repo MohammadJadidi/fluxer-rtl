@@ -56,6 +56,12 @@ h1 {
   line-height: 1.7;
 }
 
+.subtitle {
+  color: #dbeafe;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 #site-status,
 .note,
 small {
